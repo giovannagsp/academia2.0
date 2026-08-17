@@ -1,0 +1,3861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Academia Fit Store - Produtos para academia e treino"
+    >
+
+    <title>Produtos | Academia Fit Store</title>
+
+
+    <!-- =====================================================
+         BOOTSTRAP
+    ====================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+
+    <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f7f7f7;
+            color: #171717;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+
+        /* =====================================================
+           CORES
+        ====================================================== */
+
+        :root {
+            --vermelho: #e63946;
+            --vermelho-escuro: #c1121f;
+            --vermelho-claro: #fff0f1;
+
+            --preto: #111111;
+            --preto-2: #1a1a1a;
+
+            --cinza: #666666;
+            --cinza-claro: #f5f5f5;
+
+            --branco: #ffffff;
+
+            --borda: #e5e5e5;
+
+            --sombra:
+                0 10px 35px rgba(0, 0, 0, .08);
+
+            --sombra-forte:
+                0 15px 45px rgba(0, 0, 0, .12);
+
+            --transicao: all .3s ease;
+        }
+
+
+        /* =====================================================
+           TOP BAR
+        ====================================================== */
+
+        .top-bar {
+            width: 100%;
+            background: var(--preto);
+            color: #fff;
+            padding: 9px 0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .top-bar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .top-bar-left,
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-bar i {
+            color: var(--vermelho);
+            margin-right: 5px;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+           IGUAL À INDEX
+        ====================================================== */
+
+        .main-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(255,255,255,.97);
+
+            border-bottom: 1px solid var(--borda);
+
+            box-shadow:
+                0 3px 15px rgba(0,0,0,.04);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar-content {
+            min-height: 82px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+
+        /* =====================================================
+           LOGO
+        ====================================================== */
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo-area img {
+            width: 170px;
+            max-height: 62px;
+            object-fit: contain;
+        }
+
+        .logo-fallback {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: var(--preto);
+
+            font-size: 19px;
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .logo-fallback i {
+            color: var(--vermelho);
+            font-size: 30px;
+        }
+
+
+        /* =====================================================
+           MENU DESKTOP
+        ====================================================== */
+
+        .desktop-menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 30px;
+
+            margin-left: auto;
+        }
+
+        .desktop-menu a {
+            position: relative;
+
+            color: #242424;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            transition: var(--transicao);
+        }
+
+        .desktop-menu a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: -9px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--vermelho);
+
+            transition: var(--transicao);
+        }
+
+        .desktop-menu a:hover,
+        .desktop-menu a.active {
+            color: var(--vermelho);
+        }
+
+        .desktop-menu a:hover::after,
+        .desktop-menu a.active::after {
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           AÇÕES
+        ====================================================== */
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-button {
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+
+            background: #fff;
+
+            color: var(--preto);
+
+            font-size: 18px;
+
+            transition: var(--transicao);
+        }
+
+        .login-button:hover {
+            border-color: var(--vermelho);
+            color: var(--vermelho);
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           SACOLINHA
+           CORRIGIDA
+        ====================================================== */
+
+        .cart-btn {
+
+            position: relative;
+
+            min-width: 120px;
+            height: 46px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 0 18px;
+
+            border: none !important;
+            border-radius: 12px !important;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e63946,
+                    #c1121f
+                ) !important;
+
+            color: #fff !important;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 7px 20px rgba(198,18,31,.24);
+
+            transition: var(--transicao);
+        }
+
+        .cart-btn i {
+            color: #fff !important;
+            font-size: 18px;
+        }
+
+        .cart-btn:hover {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f04452,
+                    #d7192a
+                ) !important;
+
+            color: #fff !important;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 11px 27px rgba(198,18,31,.35);
+        }
+
+        .cart-text {
+            color: #fff !important;
+        }
+
+        .cart-count {
+
+            position: absolute;
+
+            top: -7px;
+            right: -7px;
+
+            min-width: 22px;
+            height: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 5px;
+
+            border: 2px solid #fff;
+            border-radius: 50%;
+
+            background: #111 !important;
+
+            color: #fff !important;
+
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+
+        /* =====================================================
+           MENU MOBILE
+        ====================================================== */
+
+        .mobile-menu-button {
+
+            display: none;
+
+            width: 44px;
+            height: 44px;
+
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+
+            background: #fff;
+
+            color: var(--preto);
+
+            font-size: 22px;
+        }
+
+        .mobile-menu {
+
+            display: none;
+
+            padding: 15px 0;
+
+            border-top: 1px solid var(--borda);
+
+            background: #fff;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+
+            display: block;
+
+            padding: 13px 0;
+
+            border-bottom: 1px solid #eee;
+
+            color: var(--preto);
+
+            font-size: 13px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+
+        /* =====================================================
+           HERO DA PÁGINA
+        ====================================================== */
+
+        .products-hero {
+
+            position: relative;
+
+            min-height: 390px;
+
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,.9),
+                    rgba(0,0,0,.55)
+                ),
+                url("imagens/banner-produtos.png");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .products-hero-content {
+            max-width: 700px;
+            color: #fff;
+        }
+
+        .hero-tag {
+
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-bottom: 15px;
+
+            color: var(--vermelho);
+
+            font-size: 11px;
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        .products-hero h1 {
+
+            margin-bottom: 18px;
+
+            font-size: clamp(40px, 6vw, 65px);
+
+            line-height: 1;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .products-hero h1 span {
+            color: var(--vermelho);
+        }
+
+        .products-hero p {
+
+            max-width: 570px;
+
+            margin: 0;
+
+            color: rgba(255,255,255,.75);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           ÁREA PRINCIPAL
+        ====================================================== */
+
+        .products-section {
+            padding: 75px 0 100px;
+        }
+
+
+        /* =====================================================
+           TÍTULO
+        ====================================================== */
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-tag {
+
+            display: inline-block;
+
+            margin-bottom: 10px;
+
+            color: var(--vermelho);
+
+            font-size: 11px;
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+
+            margin-bottom: 10px;
+
+            font-size: clamp(30px,4vw,43px);
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .section-heading p {
+
+            max-width: 620px;
+
+            margin: 0;
+
+            color: var(--cinza);
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           FILTROS
+        ====================================================== */
+
+        .filter-box {
+
+            margin-bottom: 40px;
+
+            padding: 20px;
+
+            border: 1px solid var(--borda);
+            border-radius: 15px;
+
+            background: #fff;
+
+            box-shadow: var(--sombra);
+        }
+
+        .filter-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        /* BUSCA */
+
+        .search-box {
+
+            position: relative;
+
+            flex: 1;
+        }
+
+        .search-box i {
+
+            position: absolute;
+
+            top: 50%;
+            left: 16px;
+
+            color: #999;
+
+            transform: translateY(-50%);
+        }
+
+        .search-box input {
+
+            width: 100%;
+            height: 48px;
+
+            padding:
+                0 15px 0 45px;
+
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+
+            outline: none;
+
+            color: var(--preto);
+
+            font-size: 12px;
+        }
+
+        .search-box input:focus {
+            border-color: var(--vermelho);
+        }
+
+
+        /* SELECT */
+
+        .sort-select {
+
+            width: 220px;
+            height: 48px;
+
+            padding: 0 15px;
+
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+
+            background: #fff;
+
+            outline: none;
+
+            color: #333;
+
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            border-color: var(--vermelho);
+        }
+
+
+        /* =====================================================
+           CATEGORIAS
+        ====================================================== */
+
+        .category-filters {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 17px;
+        }
+
+        .category-filter {
+
+            padding: 10px 17px;
+
+            border: 1px solid var(--borda);
+            border-radius: 30px;
+
+            background: #fff;
+
+            color: #444;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            cursor: pointer;
+
+            transition: var(--transicao);
+        }
+
+        .category-filter:hover,
+        .category-filter.active {
+
+            border-color: var(--vermelho);
+
+            background: var(--vermelho);
+
+            color: #fff;
+        }
+
+
+        /* =====================================================
+           CONTADOR DE RESULTADOS
+        ====================================================== */
+
+        .results-header {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+        }
+
+        .results-header span {
+
+            color: var(--cinza);
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .results-header strong {
+            color: var(--preto);
+        }
+
+
+        /* =====================================================
+           CARD PRODUTO
+        ====================================================== */
+
+        .product-card {
+
+            position: relative;
+
+            height: 100%;
+
+            overflow: hidden;
+
+            border: 1px solid var(--borda);
+            border-radius: 15px;
+
+            background: #fff;
+
+            transition: var(--transicao);
+        }
+
+        .product-card:hover {
+
+            transform: translateY(-7px);
+
+            border-color: transparent;
+
+            box-shadow: var(--sombra-forte);
+        }
+
+        .product-image {
+
+            position: relative;
+
+            height: 275px;
+
+            overflow: hidden;
+
+            background: #eee;
+        }
+
+        .product-image img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform .5s ease;
+        }
+
+        .product-card:hover
+        .product-image img {
+            transform: scale(1.06);
+        }
+
+
+        /* BADGE */
+
+        .product-badge {
+
+            position: absolute;
+
+            top: 15px;
+            left: 15px;
+
+            z-index: 2;
+
+            padding: 6px 10px;
+
+            border-radius: 5px;
+
+            background: var(--vermelho);
+
+            color: #fff;
+
+            font-size: 9px;
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+
+        /* FAVORITO */
+
+        .favorite-button {
+
+            position: absolute;
+
+            top: 13px;
+            right: 13px;
+
+            z-index: 3;
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.95);
+
+            color: #777;
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+            transition: var(--transicao);
+        }
+
+        .favorite-button:hover,
+        .favorite-button.active {
+
+            background: var(--vermelho);
+
+            color: #fff;
+
+            transform: scale(1.08);
+        }
+
+
+        /* CONTEÚDO */
+
+        .product-content {
+            padding: 22px;
+        }
+
+        .product-category {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: var(--vermelho);
+
+            font-size: 9px;
+            font-weight: 900;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+        }
+
+        .product-name {
+
+            min-height: 43px;
+
+            margin-bottom: 9px;
+
+            color: var(--preto);
+
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .product-description {
+
+            min-height: 48px;
+
+            margin-bottom: 15px;
+
+            color: var(--cinza);
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ESTRELAS */
+
+        .product-rating {
+
+            display: flex;
+            align-items: center;
+
+            gap: 5px;
+
+            margin-bottom: 14px;
+        }
+
+        .stars {
+
+            display: flex;
+
+            gap: 2px;
+
+            color: #f3b400;
+
+            font-size: 12px;
+        }
+
+        .rating-number {
+
+            color: #888;
+
+            font-size: 10px;
+        }
+
+
+        /* PREÇO */
+
+        .old-price {
+
+            display: block;
+
+            margin-bottom: 2px;
+
+            color: #999;
+
+            font-size: 10px;
+
+            text-decoration: line-through;
+        }
+
+        .product-bottom {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 10px;
+        }
+
+        .product-price {
+
+            color: var(--preto);
+
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+
+        /* BOTÃO SACOLA */
+
+        .add-cart {
+
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--preto);
+
+            color: #fff;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            transition: var(--transicao);
+        }
+
+        .add-cart:hover {
+
+            background: var(--vermelho);
+
+            transform: scale(1.06);
+        }
+
+
+        /* =====================================================
+           PRODUTO NÃO ENCONTRADO
+        ====================================================== */
+
+        .no-products {
+
+            display: none;
+
+            padding: 80px 20px;
+
+            text-align: center;
+        }
+
+        .no-products i {
+
+            display: block;
+
+            margin-bottom: 15px;
+
+            color: #ccc;
+
+            font-size: 55px;
+        }
+
+        .no-products h3 {
+
+            margin-bottom: 8px;
+
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .no-products p {
+
+            margin: 0;
+
+            color: var(--cinza);
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           CTA
+        ====================================================== */
+
+        .bottom-cta {
+
+            margin-top: 80px;
+
+            padding: 60px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #111,
+                    #252525
+                );
+
+            color: #fff;
+        }
+
+        .bottom-cta h2 {
+
+            margin-bottom: 12px;
+
+            font-size: clamp(27px,4vw,40px);
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .bottom-cta h2 span {
+            color: var(--vermelho);
+        }
+
+        .bottom-cta p {
+
+            max-width: 650px;
+
+            margin-bottom: 25px;
+
+            color: rgba(255,255,255,.65);
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+        .btn-main {
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 9px;
+
+            min-height: 50px;
+
+            padding: 0 23px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: var(--vermelho);
+
+            color: #fff;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            transition: var(--transicao);
+        }
+
+        .btn-main:hover {
+
+            background: #f04452;
+
+            color: #fff;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 25px rgba(230,57,70,.3);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+            margin-top: 0;
+
+            background: #0c0c0c;
+
+            color: #fff;
+        }
+
+        .footer-main {
+            padding: 70px 0 50px;
+        }
+
+        .footer-logo {
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        .footer-logo i {
+
+            color: var(--vermelho);
+
+            font-size: 34px;
+        }
+
+        .footer-logo strong {
+
+            font-size: 18px;
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .footer-description {
+
+            max-width: 340px;
+
+            color: rgba(255,255,255,.5);
+
+            font-size: 11px;
+
+            line-height: 1.8;
+        }
+
+        .footer-title {
+
+            margin-bottom: 20px;
+
+            font-size: 12px;
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+
+            margin: 0;
+            padding: 0;
+
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+
+            color: rgba(255,255,255,.5);
+
+            font-size: 11px;
+
+            transition: var(--transicao);
+        }
+
+        .footer-links a:hover {
+            color: var(--vermelho);
+        }
+
+        .footer-contact {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 13px;
+
+            color: rgba(255,255,255,.5);
+
+            font-size: 10px;
+
+            line-height: 1.6;
+        }
+
+        .footer-contact i {
+            color: var(--vermelho);
+            font-size: 16px;
+        }
+
+        .socials {
+
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 20px;
+        }
+
+        .socials a {
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #1b1b1b;
+
+            color: #fff;
+
+            transition: var(--transicao);
+        }
+
+        .socials a:hover {
+
+            background: var(--vermelho);
+
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+
+            padding: 20px 0;
+
+            border-top: 1px solid rgba(255,255,255,.08);
+
+            color: rgba(255,255,255,.35);
+
+            font-size: 10px;
+        }
+
+        .footer-bottom-content {
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        /* =====================================================
+           NOTIFICAÇÃO
+        ====================================================== */
+
+        .cart-notification {
+
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            z-index: 9999;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 15px 20px;
+
+            border-radius: 12px;
+
+            background: #fff;
+
+            color: #222;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,.18);
+
+            font-size: 12px;
+            font-weight: 700;
+
+            opacity: 0;
+
+            transform: translateY(20px);
+
+            transition: .3s ease;
+        }
+
+        .cart-notification.show {
+
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+        .cart-notification i {
+            color: var(--vermelho);
+            font-size: 19px;
+        }
+
+
+        /* =====================================================
+           VOLTAR AO TOPO
+        ====================================================== */
+
+        #backToTop {
+
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            z-index: 900;
+
+            width: 45px;
+            height: 45px;
+
+            display: none;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--vermelho);
+
+            color: #fff;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,.2);
+        }
+
+
+        /* =====================================================
+           RESPONSIVIDADE
+        ====================================================== */
+
+        @media (max-width: 991px) {
+
+            .desktop-menu {
+                display: none;
+            }
+
+            .mobile-menu-button {
+                display: flex;
+            }
+
+            .navbar-content {
+                min-height: 72px;
+            }
+
+            .filter-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .sort-select {
+                width: 100%;
+            }
+
+            .bottom-cta {
+                padding: 45px 30px;
+            }
+
+        }
+
+
+        @media (max-width: 767px) {
+
+            .top-bar {
+                display: none;
+            }
+
+            .logo-area img {
+                width: 140px;
+            }
+
+            .navbar-actions {
+                gap: 6px;
+            }
+
+            .login-button {
+                width: 42px;
+                height: 42px;
+            }
+
+            .cart-btn {
+
+                min-width: 44px;
+                width: 44px;
+                height: 44px;
+
+                padding: 0;
+
+                border-radius: 50% !important;
+            }
+
+            .cart-text {
+                display: none;
+            }
+
+            .cart-btn i {
+                font-size: 19px;
+            }
+
+            .cart-count {
+                top: -5px;
+                right: -4px;
+            }
+
+            .products-hero {
+                min-height: 400px;
+            }
+
+            .products-hero h1 {
+                font-size: 43px;
+            }
+
+            .products-section {
+                padding: 60px 0 75px;
+            }
+
+            .category-filters {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 5px;
+            }
+
+            .category-filter {
+                flex-shrink: 0;
+            }
+
+            .results-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .bottom-cta {
+                padding: 40px 25px;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cart-notification {
+                left: 15px;
+                right: 15px;
+
+                bottom: 20px;
+
+                justify-content: center;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .logo-area img {
+                width: 125px;
+            }
+
+            .login-button {
+                width: 40px;
+                height: 40px;
+            }
+
+            .cart-btn {
+                width: 40px;
+                min-width: 40px;
+                height: 40px;
+            }
+
+            .products-hero h1 {
+                font-size: 37px;
+            }
+
+            .product-image {
+                height: 230px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         TOP BAR
+    ====================================================== -->
+
+    <div class="top-bar">
+
+        <div class="container">
+
+            <div class="top-bar-content">
+
+                <div class="top-bar-left">
+
+                    <span>
+                        <i class="bi bi-truck"></i>
+                        Enviamos para todo o Brasil
+                    </span>
+
+                    <span>
+                        <i class="bi bi-shield-check"></i>
+                        Compra segura
+                    </span>
+
+                </div>
+
+                <div class="top-bar-right">
+
+                    <span>
+                        <i class="bi bi-headset"></i>
+                        Atendimento online
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="main-navbar">
+
+        <div class="container">
+
+            <div class="navbar-content">
+
+
+                <!-- LOGO -->
+
+                <a
+                    href="index.html"
+                    class="logo-area"
+                    aria-label="Academia Fit Store"
+                >
+
+                    <img
+                        src="imagens/logo.png"
+                        alt="Academia Fit Store"
+                        onerror="
+                            this.style.display='none';
+                            document.getElementById('logoFallback').style.display='flex';
+                        "
+                    >
+
+                    <div
+                        class="logo-fallback"
+                        id="logoFallback"
+                        style="display:none;"
+                    >
+
+                        <i class="bi bi-lightning-charge-fill"></i>
+
+                        <span>
+                            Academia Fit
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- MENU -->
+
+                <nav class="desktop-menu">
+
+                    <a href="index.html">
+                        Home
+                    </a>
+
+                    <a
+                        href="produtos.html"
+                        class="active"
+                    >
+                        Produtos
+                    </a>
+
+                    <a href="index.html#categorias">
+                        Categorias
+                    </a>
+
+                    <a href="index.html#sobre">
+                        Sobre
+                    </a>
+
+                    <a href="contato.html">
+                        Contato
+                    </a>
+
+                </nav>
+
+
+                <!-- AÇÕES -->
+
+                <div class="navbar-actions">
+
+
+                    <!-- LOGIN -->
+
+                    <a
+                        href="login.html"
+                        class="login-button"
+                        title="Entrar"
+                        aria-label="Entrar"
+                    >
+
+                        <i class="bi bi-person"></i>
+
+                    </a>
+
+
+                    <!-- SACOLA -->
+
+                    <button
+                        type="button"
+                        class="cart-btn"
+                        id="cartButton"
+                        title="Minha sacola"
+                        aria-label="Abrir minha sacola"
+                    >
+
+                        <i class="bi bi-bag-fill"></i>
+
+                        <span class="cart-text">
+                            Sacola
+                        </span>
+
+                        <span
+                            class="cart-count"
+                            id="cartCount"
+                        >
+                            0
+                        </span>
+
+                    </button>
+
+
+                    <!-- MENU MOBILE -->
+
+                    <button
+                        type="button"
+                        class="mobile-menu-button"
+                        id="mobileMenuButton"
+                        aria-label="Abrir menu"
+                    >
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MENU MOBILE -->
+
+            <div
+                class="mobile-menu"
+                id="mobileMenu"
+            >
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="produtos.html">
+                    Produtos
+                </a>
+
+                <a href="index.html#categorias">
+                    Categorias
+                </a>
+
+                <a href="index.html#sobre">
+                    Sobre
+                </a>
+
+                <a href="contato.html">
+                    Contato
+                </a>
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="products-hero">
+
+        <div class="container">
+
+            <div class="products-hero-content">
+
+                <div class="hero-tag">
+
+                    <i class="bi bi-lightning-charge-fill"></i>
+
+                    Academia Fit Store
+
+                </div>
+
+                <h1>
+
+                    Nossos
+                    <span>produtos</span>
+
+                </h1>
+
+                <p>
+
+                    Encontre equipamentos e acessórios para
+                    deixar seus treinos mais completos,
+                    práticos e eficientes.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PRODUTOS
+    ====================================================== -->
+
+    <main>
+
+        <section class="products-section">
+
+            <div class="container">
+
+
+                <!-- TÍTULO -->
+
+                <div class="section-heading">
+
+                    <span class="section-tag">
+                        Loja
+                    </span>
+
+                    <h2>
+                        Escolha seus equipamentos
+                    </h2>
+
+                    <p>
+
+                        Navegue pelas categorias, pesquise
+                        pelo produto desejado ou organize os
+                        resultados da maneira que preferir.
+
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     FILTROS
+                ================================================== -->
+
+                <div class="filter-box">
+
+
+                    <div class="filter-row">
+
+
+                        <!-- BUSCA -->
+
+                        <div class="search-box">
+
+                            <i class="bi bi-search"></i>
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Buscar produto..."
+                            >
+
+                        </div>
+
+
+                        <!-- ORDENAÇÃO -->
+
+                        <select
+                            id="sortSelect"
+                            class="sort-select"
+                        >
+
+                            <option value="default">
+                                Ordenar por
+                            </option>
+
+                            <option value="low">
+                                Menor preço
+                            </option>
+
+                            <option value="high">
+                                Maior preço
+                            </option>
+
+                            <option value="name">
+                                Nome: A-Z
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CATEGORIAS -->
+
+                    <div class="category-filters">
+
+                        <button
+                            class="category-filter active"
+                            data-category="todos"
+                        >
+                            Todos
+                        </button>
+
+                        <button
+                            class="category-filter"
+                            data-category="pesos"
+                        >
+                            Pesos
+                        </button>
+
+                        <button
+                            class="category-filter"
+                            data-category="acessorios"
+                        >
+                            Acessórios
+                        </button>
+
+                        <button
+                            class="category-filter"
+                            data-category="cardio"
+                        >
+                            Cardio
+                        </button>
+
+                        <button
+                            class="category-filter"
+                            data-category="funcional"
+                        >
+                            Funcional
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULTADOS -->
+
+                <div class="results-header">
+
+                    <span>
+                        <strong id="resultCount">
+                            8
+                        </strong>
+                        produtos encontrados
+                    </span>
+
+                    <span>
+                        Produtos selecionados para você
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     GRID
+                ================================================== -->
+
+                <div
+                    class="row g-4"
+                    id="productsGrid"
+                >
+
+
+                    <!-- =============================================
+                         PRODUTO 1
+                    ============================================== -->
+
+                    <div
+                        class="col-xl-3 col-lg-4 col-md-6 product-item"
+                        data-category="pesos"
+                        data-name="Kit de Halteres"
+                        data-price="149.90"
+                    >
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                <span class="product-badge">
+                                    Destaque
+                                </span>
+
+                                <button
+                                    type="button"
+                                    class="favorite-button"
+                                    aria-label="Favoritar produto"
+                                >
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <img
+                                    src="img/kit.jpg"
+                                    alt="Kit de Halteres"
+                                >
+
+                            </div>
+
+
+                            <div class="product-content">
+
+                                <span class="product-category">
+                                    Pesos
+                                </span>
+
+                                <h3 class="product-name">
+                                    Kit de Halteres
+                                </h3>
+
+                                <p class="product-description">
+
+                                    Kit prático para exercícios
+                                    de força, musculação e
+                                    treinamento funcional.
+
+                                </p>
+
+
+                                <div class="product-rating">
+
+                                    <div class="stars">
+
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+
+                                    </div>
+
+                                    <span class="rating-number">
+                                        4.9
+                                    </span>
+
+                                </div>
+
+
+                                <span class="old-price">
+                                    R$ 179,90
+                                </span>
+
+
+                                <div class="product-bottom">
+
+                                    <strong class="product-price">
+                                        R$ 149,90
+                                    </strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-cart"
+                                        data-name="Kit de Halteres"
+                                        data-price="149.90"
+                                        src="img/kit.jpg"
+                                        title="Adicionar à sacola"
+                                    >
+
+                                        <i class="bi bi-bag-plus"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         PRODUTO 2
+                    ============================================== -->
+
+                    <div
+                        class="col-xl-3 col-lg-4 col-md-6 product-item"
+                        data-category="acessorios"
+                        data-name="Luvas para Academia"
+                        data-price="49.90"
+                    >
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                <span class="product-badge">
+                                    Popular
+                                </span>
+
+                                <button
+                                    type="button"
+                                    class="favorite-button"
+                                    aria-label="Favoritar produto"
+                                >
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <img
+                                    src="img/luvas.jpg"
+                                    alt="Luvas para Academia"
+                                >
+
+                            </div>
+
+
+                            <div class="product-content">
+
+                                <span class="product-category">
+                                    Acessórios
+                                </span>
+
+                                <h3 class="product-name">
+                                    Luvas para Academia
+                                </h3>
+
+                                <p class="product-description">
+
+                                    Mais conforto, aderência e
+                                    proteção para suas mãos
+                                    durante o treino.
+
+                                </p>
+
+
+                                <div class="product-rating">
+
+                                    <div class="stars">
+
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+
+                                    </div>
+
+                                    <span class="rating-number">
+                                        4.7
+                                    </span>
+
+                                </div>
+
+
+                                <div class="product-bottom">
+
+                                    <strong class="product-price">
+                                        R$ 49,90
+                                    </strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-cart"
+                                        data-name="Luvas para Academia"
+                                        data-price="49.90"
+                                        data-image="img/luvas.jpg"
+                                    >
+
+                                        <i class="bi bi-bag-plus"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         PRODUTO 3
+                    ============================================== -->
+
+                    <div
+                        class="col-xl-3 col-lg-4 col-md-6 product-item"
+                        data-category="pesos"
+                        data-name="Caneleiras"
+                        data-price="69.90"
+                    >
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                <span class="product-badge">
+                                    Oferta
+                                </span>
+
+                                <button
+                                    type="button"
+                                    class="favorite-button"
+                                    aria-label="Favoritar produto"
+                                >
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <img
+                                    src="img/caneleira.jpg"
+                                    alt="Caneleiras"
+                                >
+
+                            </div>
+
+
+                            <div class="product-content">
+
+                                <span class="product-category">
+                                    Pesos
+                                </span>
+
+                                <h3 class="product-name">
+                                    Caneleiras
+                                </h3>
+
+                                <p class="product-description">
+
+                                    Ideais para exercícios de
+                                    pernas, glúteos e
+                                    fortalecimento.
+
+                                </p>
+
+
+                                <div class="product-rating">
+
+                                    <div class="stars">
+
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+
+                                    </div>
+
+                                    <span class="rating-number">
+                                        4.8
+                                    </span>
+
+                                </div>
+
+
+                                <span class="old-price">
+                                    R$ 79,90
+                                </span>
+
+
+                                <div class="product-bottom">
+
+                                    <strong class="product-price">
+                                        R$ 69,90
+                                    </strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-cart"
+                                        data-name="Caneleiras"
+                                        data-price="69.90"
+                                        src="img/caneleira.jpg"
+                                    >
+
+                                        <i class="bi bi-bag-plus"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         PRODUTO 4
+                    ============================================== -->
+
+                    <div
+                        class="col-xl-3 col-lg-4 col-md-6 product-item"
+                        data-category="cardio"
+                        data-name="Corda de Pular"
+                        data-price="39.90"
+                    >
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                <span class="product-badge">
+                                    Novidade
+                                </span>
+
+                                <button
+                                    type="button"
+                                    class="favorite-button"
+                                    aria-label="Favoritar produto"
+                                >
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <img
+                                    src="img/corda.jpg"
+                                    alt="Corda de Pular"
+                                >
+
+                            </div>
+
+
+                            <div class="product-content">
+
+                                <span class="product-category">
+                                    Cardio
+                                </span>
+
+                                <h3 class="product-name">
+                                    Corda de Pular
+                                </h3>
+
+                                <p class="product-description">
+
+                                    Prática para exercícios
+                                    aeróbicos, aquecimento
+                                    e condicionamento.
+
+                                </p>
+
+
+                                <div class="product-rating">
+
+                                    <div class="stars">
+
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star"></i>
+
+                                    </div>
+
+                                    <span class="rating-number">
+                                        4.5
+                                    </span>
+
+                                </div>
+
+
+                                <div class="product-bottom">
+
+                                    <strong class="product-price">
+                                        R$ 39,90
+                                    </strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-cart"
+                                        data-name="Corda de Pular"
+                                        data-price="39.90"
+                                        src="img/corda.jpg"
+                                    >
+
+                                        <i class="bi bi-bag-plus"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         PRODUTO 5
+                    ============================================== -->
+
+                    <div
+                        class="col-xl-3 col-lg-4 col-md-6 product-item"
+                        data-category="funcional"
+                        data-name="Colchonete Fitness"
+                        data-price="89.90"
+                    >
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                <button
+                                    type="button"
+                                    class="favorite-button"
+                                    aria-label="Favoritar produto"
+                                >
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <img
+                                    src="img/colchonete.jpg"
+                                    alt="Colchonete Fitness"
+                                >
+
+                            </div>
+
+
+                            <div class="product-content">
+
+                                <span class="product-category">
+                                    Funcional
+                                </span>
+
+                                <h3 class="product-name">
+                                    Colchonete Fitness
+                                </h3>
+
+                                <p class="product-description">
+
+                                    Mais conforto para exercícios
+                                    no solo, alongamentos e
+                                    treinamento funcional.
+
+                                </p>
+
+
+                                <div class="product-rating">
+
+                                    <div class="stars">
+
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+
+                                    </div>
+
+                                    <span class="rating-number">
+                                        4.6
+                                    </span>
+
+                                </div>
+
+
+                                <div class="product-bottom">
+
+                                    <strong class="product-price">
+                                        R$ 89,90
+                                    </strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-cart"
+                                        data-name="Colchonete Fitness"
+                                        data-price="89.90"
+                                        data-image="img/colchonete.jpg"
+                                    >
+
+                                        <i class="bi bi-bag-plus"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         PRODUTO 6
+                    ============================================== -->
+
+                    <div
+                        class="col-xl-3 col-lg-4 col-md-6 product-item"
+                        data-category="acessorios"
+                        data-name="Faixa Elástica"
+                        data-price="34.90"
+                    >
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                <span class="product-badge">
+                                    Oferta
+                                </span>
+
+                                <button
+                                    type="button"
+                                    class="favorite-button"
+                                    aria-label="Favoritar produto"
+                                >
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <img
+                                    src="img/faixa.jpg"
+                                    alt="Faixa Elástica"
+                                >
+
+                            </div>
+
+
+                            <div class="product-content">
+
+                                <span class="product-category">
+                                    Acessórios
+                                </span>
+
+                                <h3 class="product-name">
+                                    Faixa Elástica
+                                </h3>
+
+                                <p class="product-description">
+
+                                    Versátil para alongamento,
+                                    mobilidade e exercícios
+                                    de resistência.
+
+                                </p>
+
+
+                                <div class="product-rating">
+
+                                    <div class="stars">
+
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+
+                                    </div>
+
+                                    <span class="rating-number">
+                                        4.9
+                                    </span>
+
+                                </div>
+
+
+                                <div class="product-bottom">
+
+                                    <strong class="product-price">
+                                        R$ 34,90
+                                    </strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-cart"
+                                        data-name="Faixa Elástica"
+                                        data-price="34.90"
+                                        src="img/faixa.jpg"
+                                    >
+
+                                        <i class="bi bi-bag-plus"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         PRODUTO 7
+                    ============================================== -->
+
+                    <div
+                        class="col-xl-3 col-lg-4 col-md-6 product-item"
+                        data-category="funcional"
+                        data-name="Kit Mini Band"
+                        data-price="59.90"
+                    >
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                <span class="product-badge">
+                                    Popular
+                                </span>
+
+                                <button
+                                    type="button"
+                                    class="favorite-button"
+                                    aria-label="Favoritar produto"
+                                >
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <img
+                                    src="img/miniband.jpg"
+                                    alt="Kit Mini Band"
+                                    onerror="
+                                        this.src='img/faixa.jpg';
+                                    "
+                                >
+
+                            </div>
+
+
+                            <div class="product-content">
+
+                                <span class="product-category">
+                                    Funcional
+                                </span>
+
+                                <h3 class="product-name">
+                                    Kit Mini Band
+                                </h3>
+
+                                <p class="product-description">
+
+                                    Conjunto de faixas para
+                                    exercícios funcionais,
+                                    pernas e glúteos.
+
+                                </p>
+
+
+                                <div class="product-rating">
+
+                                    <div class="stars">
+
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+
+                                    </div>
+
+                                    <span class="rating-number">
+                                        4.8
+                                    </span>
+
+                                </div>
+
+
+                                <div class="product-bottom">
+
+                                    <strong class="product-price">
+                                        R$ 59,90
+                                    </strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-cart"
+                                        data-name="Kit Mini Band"
+                                        data-price="59.90"
+                                        src="img/miniband.jpg"
+                                    >
+
+                                        <i class="bi bi-bag-plus"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         PRODUTO 8
+                    ============================================== -->
+
+                    <div
+                        class="col-xl-3 col-lg-4 col-md-6 product-item"
+                        data-category="pesos"
+                        data-name="Anilha Emborrachada"
+                        data-price="119.90"
+                    >
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                <button
+                                    type="button"
+                                    class="favorite-button"
+                                    aria-label="Favoritar produto"
+                                >
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <img
+                                    src="img/anilha.jpg"
+                                    alt="Anilha Emborrachada"
+                                    onerror="
+                                        this.src='imagens/halteres.jpg';
+                                    "
+                                >
+
+                            </div>
+
+
+                            <div class="product-content">
+
+                                <span class="product-category">
+                                    Pesos
+                                </span>
+
+                                <h3 class="product-name">
+                                    Anilha Emborrachada
+                                </h3>
+
+                                <p class="product-description">
+
+                                    Anilha resistente para
+                                    treinos de força e
+                                    musculação.
+
+                                </p>
+
+
+                                <div class="product-rating">
+
+                                    <div class="stars">
+
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+
+                                    </div>
+
+                                    <span class="rating-number">
+                                        4.7
+                                    </span>
+
+                                </div>
+
+
+                                <div class="product-bottom">
+
+                                    <strong class="product-price">
+                                        R$ 119,90
+                                    </strong>
+
+                                    <button
+                                        type="button"
+                                        class="add-cart"
+                                        data-name="Anilha Emborrachada"
+                                        data-price="119.90"
+                                        src="img/anilha.jpg"
+                                    >
+
+                                        <i class="bi bi-bag-plus"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     NENHUM PRODUTO
+                ================================================== -->
+
+                <div
+                    class="no-products"
+                    id="noProducts"
+                >
+
+                    <i class="bi bi-search"></i>
+
+                    <h3>
+                        Nenhum produto encontrado
+                    </h3>
+
+                    <p>
+                        Tente pesquisar por outro termo
+                        ou escolher outra categoria.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     CTA FINAL
+                ================================================== -->
+
+                <div class="bottom-cta">
+
+                    <h2>
+
+                        Monte seu treino.
+                        <span>
+                            Supere seus limites.
+                        </span>
+
+                    </h2>
+
+                    <p>
+
+                        Ainda não encontrou o que procura?
+                        Entre em contato com nossa equipe.
+                        Podemos ajudar você a encontrar os
+                        equipamentos ideais para sua rotina.
+
+                    </p>
+
+                    <a
+                        href="contato.html"
+                        class="btn-main"
+                    >
+
+                        Falar com a equipe
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-main">
+
+            <div class="container">
+
+                <div class="row g-5">
+
+
+                    <div class="col-lg-4">
+
+                        <div class="footer-logo">
+
+                            <i class="bi bi-lightning-charge-fill"></i>
+
+                            <strong>
+                                Academia Fit Store
+                            </strong>
+
+                        </div>
+
+                        <p class="footer-description">
+
+                            Seu treino começa aqui. Encontre
+                            materiais e acessórios para deixar
+                            sua rotina de exercícios ainda melhor.
+
+                        </p>
+
+
+                        <div class="socials">
+
+                            <a href="#" aria-label="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+
+                            <a href="#" aria-label="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+
+                            <a href="#" aria-label="WhatsApp">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-2 col-md-4">
+
+                        <h3 class="footer-title">
+                            Navegação
+                        </h3>
+
+                        <ul class="footer-links">
+
+                            <li>
+                                <a href="index.html">
+                                    Home
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="produtos.html">
+                                    Produtos
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="index.html#sobre">
+                                    Sobre
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="contato.html">
+                                    Contato
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="login.html">
+                                    Login
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-4">
+
+                        <h3 class="footer-title">
+                            Categorias
+                        </h3>
+
+                        <ul class="footer-links">
+
+                            <li>
+                                <a href="#"
+                                   data-footer-category="pesos">
+                                    Pesos
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#"
+                                   data-footer-category="acessorios">
+                                    Acessórios
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#"
+                                   data-footer-category="cardio">
+                                    Cardio
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#"
+                                   data-footer-category="funcional">
+                                    Funcional
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-4">
+
+                        <h3 class="footer-title">
+                            Atendimento
+                        </h3>
+
+
+                        <div class="footer-contact">
+
+                            <i class="bi bi-envelope"></i>
+
+                            <span>
+                                contato@academiafitstore.com
+                            </span>
+
+                        </div>
+
+
+                        <div class="footer-contact">
+
+                            <i class="bi bi-whatsapp"></i>
+
+                            <span>
+                                (00) 00000-0000
+                            </span>
+
+                        </div>
+
+
+                        <div class="footer-contact">
+
+                            <i class="bi bi-clock"></i>
+
+                            <span>
+                                Segunda a sexta,
+                                9h às 18h
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <div class="footer-bottom-content">
+
+                    <span>
+                        © 2026 Academia Fit Store.
+                        Todos os direitos reservados.
+                    </span>
+
+                    <span>
+                        Seu treino começa aqui!
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         VOLTAR AO TOPO
+    ====================================================== -->
+
+    <button
+        type="button"
+        id="backToTop"
+        aria-label="Voltar ao topo"
+    >
+
+        <i class="bi bi-arrow-up"></i>
+
+    </button>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        /* =====================================================
+           CARRINHO
+        ====================================================== */
+
+        let carrinho =
+            JSON.parse(
+                localStorage.getItem(
+                    "academiaFitCarrinho"
+                )
+            ) || [];
+
+
+        const cartCount =
+            document.getElementById(
+                "cartCount"
+            );
+
+
+        function atualizarCarrinho() {
+
+            const quantidade =
+                carrinho.reduce(
+                    (total, produto) =>
+                        total + produto.quantidade,
+                    0
+                );
+
+
+            cartCount.textContent =
+                quantidade;
+
+
+            if (quantidade === 0) {
+
+                cartCount.style.display =
+                    "none";
+
+            } else {
+
+                cartCount.style.display =
+                    "flex";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           ADICIONAR PRODUTO
+        ====================================================== */
+
+        function adicionarAoCarrinho(
+            nome,
+            preco,
+            imagem
+        ) {
+
+            const existente =
+                carrinho.find(
+                    produto =>
+                        produto.nome === nome
+                );
+
+
+            if (existente) {
+
+                existente.quantidade++;
+
+            } else {
+
+                carrinho.push({
+
+                    nome: nome,
+
+                    preco: Number(preco),
+
+                    imagem: imagem,
+
+                    quantidade: 1
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+
+                "academiaFitCarrinho",
+
+                JSON.stringify(carrinho)
+
+            );
+
+
+            atualizarCarrinho();
+
+
+            mostrarNotificacao(
+                `${nome} foi adicionado à sacola!`
+            );
+
+        }
+
+
+        /* =====================================================
+           BOTÕES DE SACOLA
+        ====================================================== */
+
+        document
+            .querySelectorAll(".add-cart")
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            adicionarAoCarrinho(
+
+                                this.dataset.name,
+
+                                this.dataset.price,
+
+                                this.dataset.image
+
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           ABRIR SACOLA
+        ====================================================== */
+
+        document
+            .getElementById("cartButton")
+            .addEventListener(
+                "click",
+                () => {
+
+                    window.location.href =
+                        "carrinho.html";
+
+                }
+            );
+
+
+        /* =====================================================
+           NOTIFICAÇÃO
+        ====================================================== */
+
+        function mostrarNotificacao(
+            texto
+        ) {
+
+            const notification =
+                document.createElement(
+                    "div"
+                );
+
+
+            notification.className =
+                "cart-notification";
+
+
+            notification.innerHTML = `
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span>
+                    ${texto}
+                </span>
+
+            `;
+
+
+            document.body.appendChild(
+                notification
+            );
+
+
+            setTimeout(
+                () => {
+
+                    notification.classList.add(
+                        "show"
+                    );
+
+                },
+                50
+            );
+
+
+            setTimeout(
+                () => {
+
+                    notification.classList.remove(
+                        "show"
+                    );
+
+
+                    setTimeout(
+                        () => {
+
+                            notification.remove();
+
+                        },
+                        300
+                    );
+
+                },
+                2400
+            );
+
+        }
+
+
+        /* =====================================================
+           FILTROS
+        ====================================================== */
+
+        const categoryButtons =
+            document.querySelectorAll(
+                ".category-filter"
+            );
+
+        const productItems =
+            Array.from(
+                document.querySelectorAll(
+                    ".product-item"
+                )
+            );
+
+        const searchInput =
+            document.getElementById(
+                "searchInput"
+            );
+
+        const sortSelect =
+            document.getElementById(
+                "sortSelect"
+            );
+
+        const resultCount =
+            document.getElementById(
+                "resultCount"
+            );
+
+        const noProducts =
+            document.getElementById(
+                "noProducts"
+            );
+
+        const productsGrid =
+            document.getElementById(
+                "productsGrid"
+            );
+
+
+        let categoriaAtual =
+            "todos";
+
+
+        /* =====================================================
+           APLICAR FILTROS
+        ====================================================== */
+
+        function aplicarFiltros() {
+
+            const pesquisa =
+                searchInput.value
+                    .toLowerCase()
+                    .trim();
+
+
+            let produtosVisiveis =
+                productItems.filter(
+                    item => {
+
+                        const categoria =
+                            item.dataset.category;
+
+                        const nome =
+                            item.dataset.name
+                                .toLowerCase();
+
+                        const categoriaOk =
+                            categoriaAtual === "todos" ||
+                            categoria === categoriaAtual;
+
+                        const pesquisaOk =
+                            nome.includes(
+                                pesquisa
+                            );
+
+                        return (
+                            categoriaOk &&
+                            pesquisaOk
+                        );
+
+                    }
+                );
+
+
+            /* =================================================
+               ORDENAÇÃO
+            ================================================== */
+
+            const ordem =
+                sortSelect.value;
+
+
+            if (ordem === "low") {
+
+                produtosVisiveis.sort(
+                    (a, b) =>
+                        Number(a.dataset.price) -
+                        Number(b.dataset.price)
+                );
+
+            }
+
+
+            if (ordem === "high") {
+
+                produtosVisiveis.sort(
+                    (a, b) =>
+                        Number(b.dataset.price) -
+                        Number(a.dataset.price)
+                );
+
+            }
+
+
+            if (ordem === "name") {
+
+                produtosVisiveis.sort(
+                    (a, b) =>
+                        a.dataset.name
+                            .localeCompare(
+                                b.dataset.name
+                            )
+                );
+
+            }
+
+
+            /* =================================================
+               REORGANIZA GRID
+            ================================================== */
+
+            productItems.forEach(
+                item => {
+
+                    item.style.display =
+                        "none";
+
+                }
+            );
+
+
+            produtosVisiveis.forEach(
+                item => {
+
+                    item.style.display =
+                        "block";
+
+                    productsGrid.appendChild(
+                        item
+                    );
+
+                }
+            );
+
+
+            resultCount.textContent =
+                produtosVisiveis.length;
+
+
+            if (
+                produtosVisiveis.length === 0
+            ) {
+
+                noProducts.style.display =
+                    "block";
+
+            } else {
+
+                noProducts.style.display =
+                    "none";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           BOTÕES DE CATEGORIA
+        ====================================================== */
+
+        categoryButtons.forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        categoryButtons.forEach(
+                            btn =>
+                                btn.classList.remove(
+                                    "active"
+                                )
+                        );
+
+
+                        this.classList.add(
+                            "active"
+                        );
+
+
+                        categoriaAtual =
+                            this.dataset.category;
+
+
+                        aplicarFiltros();
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           BUSCA
+        ====================================================== */
+
+        searchInput.addEventListener(
+            "input",
+            aplicarFiltros
+        );
+
+
+        /* =====================================================
+           ORDENAÇÃO
+        ====================================================== */
+
+        sortSelect.addEventListener(
+            "change",
+            aplicarFiltros
+        );
+
+
+        /* =====================================================
+           FAVORITOS
+        ====================================================== */
+
+        document
+            .querySelectorAll(
+                ".favorite-button"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            this.classList.toggle(
+                                "active"
+                            );
+
+
+                            const icon =
+                                this.querySelector(
+                                    "i"
+                                );
+
+
+                            if (
+                                this.classList.contains(
+                                    "active"
+                                )
+                            ) {
+
+                                icon.className =
+                                    "bi bi-heart-fill";
+
+                            } else {
+
+                                icon.className =
+                                    "bi bi-heart";
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           CATEGORIAS DO FOOTER
+        ====================================================== */
+
+        document
+            .querySelectorAll(
+                "[data-footer-category]"
+            )
+            .forEach(
+                link => {
+
+                    link.addEventListener(
+                        "click",
+                        function (event) {
+
+                            event.preventDefault();
+
+
+                            const categoria =
+                                this.dataset.footerCategory;
+
+
+                            const botao =
+                                document.querySelector(
+                                    `[data-category="${categoria}"]`
+                                );
+
+
+                            if (botao) {
+
+                                botao.click();
+
+                                window.scrollTo({
+
+                                    top:
+                                        document
+                                            .querySelector(
+                                                ".products-section"
+                                            )
+                                            .offsetTop -
+                                        100,
+
+                                    behavior:
+                                        "smooth"
+
+                                });
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           MENU MOBILE
+        ====================================================== */
+
+        const mobileButton =
+            document.getElementById(
+                "mobileMenuButton"
+            );
+
+        const mobileMenu =
+            document.getElementById(
+                "mobileMenu"
+            );
+
+
+        mobileButton.addEventListener(
+            "click",
+            function () {
+
+                mobileMenu.classList.toggle(
+                    "active"
+                );
+
+
+                const icon =
+                    this.querySelector(
+                        "i"
+                    );
+
+
+                if (
+                    mobileMenu.classList.contains(
+                        "active"
+                    )
+                ) {
+
+                    icon.className =
+                        "bi bi-x-lg";
+
+                } else {
+
+                    icon.className =
+                        "bi bi-list";
+
+                }
+
+            }
+        );
+
+
+        mobileMenu
+            .querySelectorAll("a")
+            .forEach(
+                link => {
+
+                    link.addEventListener(
+                        "click",
+                        () => {
+
+                            mobileMenu.classList.remove(
+                                "active"
+                            );
+
+
+                            mobileButton
+                                .querySelector("i")
+                                .className =
+                                "bi bi-list";
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           VOLTAR AO TOPO
+        ====================================================== */
+
+        const backToTop =
+            document.getElementById(
+                "backToTop"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            () => {
+
+                if (
+                    window.scrollY > 500
+                ) {
+
+                    backToTop.style.display =
+                        "flex";
+
+                } else {
+
+                    backToTop.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+        backToTop.addEventListener(
+            "click",
+            () => {
+
+                window.scrollTo({
+
+                    top: 0,
+
+                    behavior: "smooth"
+
+                });
+
+            }
+        );
+
+
+        /* =====================================================
+           INICIALIZAÇÃO
+        ====================================================== */
+
+        atualizarCarrinho();
+
+        aplicarFiltros();
+
+    </script>
+
+
+    <!-- =====================================================
+         BOOTSTRAP JS
+    ====================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+
+</body>
+
+</html>

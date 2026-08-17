@@ -1,0 +1,3402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Entre em contato com a Academia Fit Store."
+    >
+
+    <title>Contato | Academia Fit Store</title>
+
+
+    <!-- =====================================================
+         BOOTSTRAP
+    ====================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+
+    <!-- =====================================================
+         FONTES
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f7f7f7;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           VARIÁVEIS
+        ====================================================== */
+
+        :root {
+
+            --vermelho: #e63946;
+            --vermelho-escuro: #c1121f;
+
+            --preto: #111111;
+            --preto-2: #1b1b1b;
+
+            --cinza: #666666;
+            --cinza-claro: #f5f5f5;
+
+            --branco: #ffffff;
+
+            --borda: #e4e4e4;
+
+            --sombra:
+                0 10px 35px rgba(0, 0, 0, .08);
+
+            --sombra-forte:
+                0 18px 45px rgba(0, 0, 0, .14);
+
+            --transicao: all .3s ease;
+        }
+
+
+        /* =====================================================
+           TOP BAR
+        ====================================================== */
+
+        .top-bar {
+
+            background: var(--preto);
+
+            padding: 9px 0;
+
+            color: #fff;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .top-bar-content {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .top-bar-left,
+        .top-bar-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .top-bar i {
+
+            color: var(--vermelho);
+
+            margin-right: 5px;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ====================================================== */
+
+        .main-navbar {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            background: rgba(255, 255, 255, .97);
+
+            border-bottom: 1px solid var(--borda);
+
+            box-shadow:
+                0 3px 15px rgba(0, 0, 0, .04);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar-content {
+
+            min-height: 82px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+
+        /* =====================================================
+           LOGO
+        ====================================================== */
+
+        .logo-area {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-shrink: 0;
+        }
+
+        .logo-area img {
+
+            width: 170px;
+
+            max-height: 62px;
+
+            object-fit: contain;
+        }
+
+        .logo-fallback {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: var(--preto);
+
+            font-size: 19px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .logo-fallback i {
+
+            color: var(--vermelho);
+
+            font-size: 30px;
+        }
+
+
+        /* =====================================================
+           MENU
+        ====================================================== */
+
+        .desktop-menu {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 30px;
+
+            margin-left: auto;
+        }
+
+        .desktop-menu a {
+
+            position: relative;
+
+            color: #242424;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            transition: var(--transicao);
+        }
+
+        .desktop-menu a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+
+            bottom: -9px;
+
+            width: 0;
+
+            height: 2px;
+
+            background: var(--vermelho);
+
+            transition: var(--transicao);
+        }
+
+        .desktop-menu a:hover,
+        .desktop-menu a.active {
+
+            color: var(--vermelho);
+        }
+
+        .desktop-menu a:hover::after,
+        .desktop-menu a.active::after {
+
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           AÇÕES DA NAVBAR
+        ====================================================== */
+
+        .navbar-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .login-button {
+
+            width: 43px;
+
+            height: 43px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--borda);
+
+            border-radius: 10px;
+
+            background: #fff;
+
+            color: var(--preto);
+
+            font-size: 18px;
+
+            transition: var(--transicao);
+        }
+
+        .login-button:hover {
+
+            border-color: var(--vermelho);
+
+            color: var(--vermelho);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           SACOLA
+        ====================================================== */
+
+        .cart-btn {
+
+            position: relative;
+
+            min-width: 120px;
+
+            height: 46px;
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 0 18px;
+
+            border: none !important;
+
+            border-radius: 12px !important;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e63946,
+                    #c1121f
+                ) !important;
+
+            color: #fff !important;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 7px 20px rgba(198, 18, 31, .24);
+
+            transition: var(--transicao);
+        }
+
+        .cart-btn i {
+
+            color: #fff !important;
+
+            font-size: 18px;
+        }
+
+        .cart-btn:hover {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f04452,
+                    #d7192a
+                ) !important;
+
+            color: #fff !important;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 11px 27px rgba(198, 18, 31, .35);
+        }
+
+        .cart-text {
+            color: #fff !important;
+        }
+
+        .cart-count {
+
+            position: absolute;
+
+            top: -7px;
+
+            right: -7px;
+
+            min-width: 22px;
+
+            height: 22px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 5px;
+
+            border: 2px solid #fff;
+
+            border-radius: 50%;
+
+            background: #111 !important;
+
+            color: #fff !important;
+
+            font-size: 10px;
+
+            font-weight: 900;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        .mobile-menu-button {
+
+            display: none;
+
+            width: 44px;
+
+            height: 44px;
+
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--borda);
+
+            border-radius: 10px;
+
+            background: #fff;
+
+            color: var(--preto);
+
+            font-size: 22px;
+        }
+
+        .mobile-menu {
+
+            display: none;
+
+            padding: 15px 0;
+
+            border-top: 1px solid var(--borda);
+
+            background: #fff;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+
+            display: block;
+
+            padding: 13px 0;
+
+            border-bottom: 1px solid #eee;
+
+            color: var(--preto);
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+
+        /* =====================================================
+           HERO
+        ====================================================== */
+
+        .contact-hero {
+
+            min-height: 410px;
+
+            display: flex;
+
+            align-items: center;
+
+            position: relative;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    rgba(0, 0, 0, .90),
+                    rgba(0, 0, 0, .50)
+                ),
+
+                url("imagens/banner-contato.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+        .contact-hero-content {
+
+            max-width: 700px;
+
+            color: #fff;
+        }
+
+        .hero-tag {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-bottom: 18px;
+
+            color: var(--vermelho);
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        .contact-hero h1 {
+
+            margin-bottom: 20px;
+
+            font-size: clamp(43px, 6vw, 70px);
+
+            line-height: .96;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .contact-hero h1 span {
+
+            color: var(--vermelho);
+        }
+
+        .contact-hero p {
+
+            max-width: 620px;
+
+            margin: 0;
+
+            color: rgba(255, 255, 255, .68);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           INFORMAÇÕES DE CONTATO
+        ====================================================== */
+
+        .contact-info-section {
+
+            padding: 80px 0 30px;
+        }
+
+        .contact-info-card {
+
+            height: 100%;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 18px;
+
+            padding: 27px;
+
+            border: 1px solid var(--borda);
+
+            border-radius: 15px;
+
+            background: #fff;
+
+            transition: var(--transicao);
+        }
+
+        .contact-info-card:hover {
+
+            transform: translateY(-5px);
+
+            border-color: var(--vermelho);
+
+            box-shadow: var(--sombra);
+        }
+
+        .contact-info-icon {
+
+            flex-shrink: 0;
+
+            width: 52px;
+
+            height: 52px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #fff0f1;
+
+            color: var(--vermelho);
+
+            font-size: 22px;
+        }
+
+        .contact-info-card h3 {
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .contact-info-card p {
+
+            margin: 0;
+
+            color: var(--cinza);
+
+            font-size: 10px;
+
+            line-height: 1.7;
+        }
+
+        .contact-info-card a {
+
+            color: var(--cinza);
+
+            transition: var(--transicao);
+        }
+
+        .contact-info-card a:hover {
+
+            color: var(--vermelho);
+        }
+
+
+        /* =====================================================
+           ÁREA PRINCIPAL DO CONTATO
+        ====================================================== */
+
+        .contact-main {
+
+            padding: 70px 0 100px;
+        }
+
+
+        /* =====================================================
+           FORMULÁRIO
+        ====================================================== */
+
+        .form-box {
+
+            padding: 42px;
+
+            border: 1px solid var(--borda);
+
+            border-radius: 18px;
+
+            background: #fff;
+
+            box-shadow: var(--sombra);
+        }
+
+        .section-tag {
+
+            display: inline-block;
+
+            margin-bottom: 11px;
+
+            color: var(--vermelho);
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        .form-box h2 {
+
+            margin-bottom: 10px;
+
+            font-size: clamp(30px, 4vw, 43px);
+
+            line-height: 1.05;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .form-box > p {
+
+            margin-bottom: 30px;
+
+            color: var(--cinza);
+
+            font-size: 11px;
+
+            line-height: 1.8;
+        }
+
+        .form-label {
+
+            margin-bottom: 8px;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .form-control,
+        .form-select {
+
+            min-height: 50px;
+
+            padding: 12px 15px;
+
+            border: 1px solid #dedede;
+
+            border-radius: 9px;
+
+            background: #fafafa;
+
+            color: #222;
+
+            font-size: 11px;
+
+            box-shadow: none !important;
+
+            transition: var(--transicao);
+        }
+
+        textarea.form-control {
+
+            min-height: 145px;
+
+            resize: vertical;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+
+            border-color: var(--vermelho);
+
+            background: #fff;
+        }
+
+        .form-control::placeholder {
+
+            color: #aaa;
+
+            font-size: 10px;
+        }
+
+        .form-check {
+
+            margin-top: 15px;
+        }
+
+        .form-check-input {
+
+            box-shadow: none !important;
+        }
+
+        .form-check-input:checked {
+
+            border-color: var(--vermelho);
+
+            background-color: var(--vermelho);
+        }
+
+        .form-check-label {
+
+            color: var(--cinza);
+
+            font-size: 9px;
+
+            line-height: 1.5;
+        }
+
+        .submit-button {
+
+            width: 100%;
+
+            min-height: 52px;
+
+            margin-top: 20px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e63946,
+                    #c1121f
+                );
+
+            color: #fff;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            cursor: pointer;
+
+            transition: var(--transicao);
+        }
+
+        .submit-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(230,57,70,.3);
+        }
+
+
+        /* =====================================================
+           LADO DIREITO
+        ====================================================== */
+
+        .contact-side {
+
+            height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+        .side-box {
+
+            padding: 30px;
+
+            border-radius: 17px;
+
+            background: var(--preto);
+
+            color: #fff;
+        }
+
+        .side-box h3 {
+
+            margin-bottom: 18px;
+
+            font-size: 15px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .side-box p {
+
+            color: rgba(255,255,255,.56);
+
+            font-size: 10px;
+
+            line-height: 1.8;
+        }
+
+        .opening-hours {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 13px;
+        }
+
+        .opening-row {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding-bottom: 11px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,.09);
+        }
+
+        .opening-row:last-child {
+
+            padding-bottom: 0;
+
+            border-bottom: none;
+        }
+
+        .opening-row span:first-child {
+
+            color: rgba(255,255,255,.58);
+
+            font-size: 10px;
+        }
+
+        .opening-row span:last-child {
+
+            color: #fff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-align: right;
+        }
+
+
+        /* =====================================================
+           WHATSAPP
+        ====================================================== */
+
+        .whatsapp-box {
+
+            padding: 30px;
+
+            border-radius: 17px;
+
+            background: #fff0f1;
+
+            border: 1px solid #ffd7da;
+        }
+
+        .whatsapp-icon {
+
+            width: 48px;
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 15px;
+
+            border-radius: 12px;
+
+            background: var(--vermelho);
+
+            color: #fff;
+
+            font-size: 23px;
+        }
+
+        .whatsapp-box h3 {
+
+            margin-bottom: 9px;
+
+            font-size: 14px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .whatsapp-box p {
+
+            margin-bottom: 17px;
+
+            color: var(--cinza);
+
+            font-size: 10px;
+
+            line-height: 1.7;
+        }
+
+        .whatsapp-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 43px;
+
+            padding: 0 18px;
+
+            border-radius: 8px;
+
+            background: var(--preto);
+
+            color: #fff;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            transition: var(--transicao);
+        }
+
+        .whatsapp-button:hover {
+
+            background: var(--vermelho);
+
+            color: #fff;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           MAPA
+        ====================================================== */
+
+        .map-section {
+
+            padding: 0 0 100px;
+        }
+
+        .map-box {
+
+            min-height: 400px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            border-radius: 18px;
+
+            background: #ddd;
+        }
+
+        .map-box iframe {
+
+            width: 100%;
+
+            height: 400px;
+
+            display: block;
+
+            border: none;
+
+            filter: grayscale(.8);
+        }
+
+        .map-label {
+
+            position: absolute;
+
+            left: 25px;
+
+            bottom: 25px;
+
+            max-width: 280px;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            background: rgba(17,17,17,.95);
+
+            color: #fff;
+
+            box-shadow: var(--sombra-forte);
+        }
+
+        .map-label strong {
+
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .map-label span {
+
+            color: rgba(255,255,255,.55);
+
+            font-size: 9px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           FAQ
+        ====================================================== */
+
+        .faq-section {
+
+            padding: 90px 0;
+
+            background: #ededed;
+        }
+
+        .faq-heading {
+
+            max-width: 650px;
+
+            margin-bottom: 45px;
+        }
+
+        .faq-heading h2 {
+
+            margin-bottom: 12px;
+
+            font-size: clamp(30px, 4vw, 45px);
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .faq-heading p {
+
+            margin: 0;
+
+            color: var(--cinza);
+
+            font-size: 11px;
+
+            line-height: 1.8;
+        }
+
+        .accordion-item {
+
+            margin-bottom: 10px;
+
+            overflow: hidden;
+
+            border: 1px solid #ddd !important;
+
+            border-radius: 10px !important;
+
+            background: #fff;
+        }
+
+        .accordion-button {
+
+            padding: 20px;
+
+            background: #fff !important;
+
+            color: var(--preto) !important;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+
+            color: var(--vermelho) !important;
+        }
+
+        .accordion-button::after {
+
+            background-size: 12px;
+        }
+
+        .accordion-body {
+
+            padding: 0 20px 20px;
+
+            color: var(--cinza);
+
+            font-size: 10px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           CTA
+        ====================================================== */
+
+        .contact-cta {
+
+            padding: 100px 0;
+        }
+
+        .cta-box {
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 70px 55px;
+
+            border-radius: 20px;
+
+            background:
+
+                linear-gradient(
+                    120deg,
+                    #111,
+                    #222
+                );
+
+            color: #fff;
+        }
+
+        .cta-box::after {
+
+            content: "";
+
+            position: absolute;
+
+            right: -120px;
+
+            bottom: -180px;
+
+            width: 450px;
+
+            height: 450px;
+
+            border: 75px solid rgba(230,57,70,.08);
+
+            border-radius: 50%;
+        }
+
+        .cta-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 700px;
+        }
+
+        .cta-content h2 {
+
+            margin-bottom: 15px;
+
+            font-size: clamp(30px, 4vw, 47px);
+
+            line-height: 1.05;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .cta-content h2 span {
+
+            color: var(--vermelho);
+        }
+
+        .cta-content p {
+
+            max-width: 590px;
+
+            margin-bottom: 24px;
+
+            color: rgba(255,255,255,.58);
+
+            font-size: 11px;
+
+            line-height: 1.8;
+        }
+
+        .cta-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            min-height: 49px;
+
+            padding: 0 23px;
+
+            border-radius: 8px;
+
+            background: var(--vermelho);
+
+            color: #fff;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            transition: var(--transicao);
+        }
+
+        .cta-button:hover {
+
+            background: #f04452;
+
+            color: #fff;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+
+            background: #0c0c0c;
+
+            color: #fff;
+        }
+
+        .footer-main {
+
+            padding: 70px 0 50px;
+        }
+
+        .footer-logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        .footer-logo i {
+
+            color: var(--vermelho);
+
+            font-size: 34px;
+        }
+
+        .footer-logo strong {
+
+            font-size: 18px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .footer-description {
+
+            max-width: 340px;
+
+            color: rgba(255,255,255,.5);
+
+            font-size: 11px;
+
+            line-height: 1.8;
+        }
+
+        .footer-title {
+
+            margin-bottom: 20px;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+
+            margin: 0;
+
+            padding: 0;
+
+            list-style: none;
+        }
+
+        .footer-links li {
+
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+
+            color: rgba(255,255,255,.5);
+
+            font-size: 11px;
+
+            transition: var(--transicao);
+        }
+
+        .footer-links a:hover {
+
+            color: var(--vermelho);
+        }
+
+        .footer-contact {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 13px;
+
+            color: rgba(255,255,255,.5);
+
+            font-size: 10px;
+
+            line-height: 1.6;
+        }
+
+        .footer-contact i {
+
+            color: var(--vermelho);
+
+            font-size: 16px;
+        }
+
+        .socials {
+
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 20px;
+        }
+
+        .socials a {
+
+            width: 38px;
+
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #1b1b1b;
+
+            color: #fff;
+
+            transition: var(--transicao);
+        }
+
+        .socials a:hover {
+
+            background: var(--vermelho);
+
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+
+            padding: 20px 0;
+
+            border-top:
+                1px solid rgba(255,255,255,.08);
+
+            color:
+                rgba(255,255,255,.35);
+
+            font-size: 10px;
+        }
+
+        .footer-bottom-content {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        /* =====================================================
+           ANIMAÇÕES
+        ====================================================== */
+
+        .reveal {
+
+            opacity: 0;
+
+            transform: translateY(25px);
+
+            transition:
+                opacity .7s ease,
+                transform .7s ease;
+        }
+
+        .reveal.visible {
+
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* =====================================================
+           RESPONSIVIDADE
+        ====================================================== */
+
+        @media (max-width: 991px) {
+
+            .desktop-menu {
+                display: none;
+            }
+
+            .mobile-menu-button {
+                display: flex;
+            }
+
+            .navbar-content {
+                min-height: 72px;
+            }
+
+        }
+
+
+        @media (max-width: 767px) {
+
+            .top-bar {
+                display: none;
+            }
+
+            .logo-area img {
+                width: 140px;
+            }
+
+            .cart-btn {
+
+                min-width: 44px;
+
+                width: 44px;
+
+                height: 44px;
+
+                padding: 0;
+
+                border-radius: 50% !important;
+            }
+
+            .cart-text {
+                display: none;
+            }
+
+            .contact-hero {
+                min-height: 380px;
+            }
+
+            .contact-info-section {
+                padding-top: 60px;
+            }
+
+            .contact-main,
+            .faq-section,
+            .contact-cta {
+                padding-top: 70px;
+                padding-bottom: 70px;
+            }
+
+            .form-box {
+                padding: 28px 22px;
+            }
+
+            .map-box iframe {
+                height: 350px;
+            }
+
+            .map-label {
+                left: 15px;
+                right: 15px;
+                bottom: 15px;
+                max-width: none;
+            }
+
+            .cta-box {
+                padding: 50px 28px;
+            }
+
+            .footer-bottom-content {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .logo-area img {
+                width: 125px;
+            }
+
+            .cart-btn {
+
+                width: 40px;
+
+                min-width: 40px;
+
+                height: 40px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         TOP BAR
+    ====================================================== -->
+
+    <div class="top-bar">
+
+        <div class="container">
+
+            <div class="top-bar-content">
+
+                <div class="top-bar-left">
+
+                    <span>
+
+                        <i class="bi bi-truck"></i>
+
+                        Enviamos para todo o Brasil
+
+                    </span>
+
+                    <span>
+
+                        <i class="bi bi-shield-check"></i>
+
+                        Compra segura
+
+                    </span>
+
+                </div>
+
+                <div class="top-bar-right">
+
+                    <span>
+
+                        <i class="bi bi-headset"></i>
+
+                        Atendimento online
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="main-navbar">
+
+        <div class="container">
+
+            <div class="navbar-content">
+
+
+                <!-- LOGO -->
+
+                <a
+                    href="index.html"
+                    class="logo-area"
+                >
+
+                    <img
+                        src="imagens/logo.png"
+                        alt="Academia Fit Store"
+                        onerror="
+                            this.style.display='none';
+                            document.getElementById('logoFallback').style.display='flex';
+                        "
+                    >
+
+                    <div
+                        class="logo-fallback"
+                        id="logoFallback"
+                        style="display:none;"
+                    >
+
+                        <i class="bi bi-lightning-charge-fill"></i>
+
+                        <span>
+                            Academia Fit
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- MENU -->
+
+                <nav class="desktop-menu">
+
+                    <a href="index.html">
+                        Home
+                    </a>
+
+                    <a href="produtos.html">
+                        Produtos
+                    </a>
+
+                    <a href="categorias.html">
+                        Categorias
+                    </a>
+
+                    <a href="sobre.html">
+                        Sobre
+                    </a>
+
+                    <a
+                        href="contato.html"
+                        class="active"
+                    >
+                        Contato
+                    </a>
+
+                </nav>
+
+
+                <!-- AÇÕES -->
+
+                <div class="navbar-actions">
+
+                    <a
+                        href="login.html"
+                        class="login-button"
+                        title="Entrar"
+                    >
+
+                        <i class="bi bi-person"></i>
+
+                    </a>
+
+
+                    <button
+                        type="button"
+                        class="cart-btn"
+                        id="cartButton"
+                    >
+
+                        <i class="bi bi-bag-fill"></i>
+
+                        <span class="cart-text">
+                            Sacola
+                        </span>
+
+                        <span
+                            class="cart-count"
+                            id="cartCount"
+                        >
+                            0
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="mobile-menu-button"
+                        id="mobileMenuButton"
+                    >
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MENU MOBILE -->
+
+            <div
+                class="mobile-menu"
+                id="mobileMenu"
+            >
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="produtos.html">
+                    Produtos
+                </a>
+
+                <a href="categorias.html">
+                    Categorias
+                </a>
+
+                <a href="sobre.html">
+                    Sobre
+                </a>
+
+                <a href="contato.html">
+                    Contato
+                </a>
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="contact-hero">
+
+        <div class="container">
+
+            <div class="contact-hero-content">
+
+                <div class="hero-tag">
+
+                    <i class="bi bi-chat-dots-fill"></i>
+
+                    Fale com a gente
+
+                </div>
+
+                <h1>
+
+                    Estamos aqui para
+                    <span>ajudar.</span>
+
+                </h1>
+
+                <p>
+
+                    Tem alguma dúvida sobre nossos produtos,
+                    pedidos ou serviços? Entre em contato com
+                    nossa equipe. Será um prazer atender você.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <main>
+
+
+        <!-- =================================================
+             CARDS DE CONTATO
+        ================================================== -->
+
+        <section class="contact-info-section">
+
+            <div class="container">
+
+                <div class="row g-4">
+
+
+                    <!-- TELEFONE -->
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="contact-info-card reveal">
+
+                            <div class="contact-info-icon">
+
+                                <i class="bi bi-telephone-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Telefone
+                                </h3>
+
+                                <p>
+
+                                    <a href="tel:+5500000000000">
+                                        (00) 00000-0000
+                                    </a>
+
+                                    <br>
+
+                                    Atendimento durante
+                                    nosso horário comercial.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="contact-info-card reveal">
+
+                            <div class="contact-info-icon">
+
+                                <i class="bi bi-envelope-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    E-mail
+                                </h3>
+
+                                <p>
+
+                                    <a href="mailto:contato@academiafitstore.com">
+                                        contato@academiafitstore.com
+                                    </a>
+
+                                    <br>
+
+                                    Respondemos o mais rápido
+                                    possível.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ENDEREÇO -->
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="contact-info-card reveal">
+
+                            <div class="contact-info-icon">
+
+                                <i class="bi bi-geo-alt-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Endereço
+                                </h3>
+
+                                <p>
+
+                                    Av. Principal, 1000
+                                    <br>
+
+                                    Centro — Sua Cidade / UF
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FORMULÁRIO
+        ================================================== -->
+
+        <section class="contact-main">
+
+            <div class="container">
+
+                <div class="row g-5 align-items-stretch">
+
+
+                    <!-- FORMULÁRIO -->
+
+                    <div class="col-lg-7">
+
+                        <div class="form-box reveal">
+
+                            <span class="section-tag">
+                                Entre em contato
+                            </span>
+
+                            <h2>
+                                Envie uma mensagem
+                            </h2>
+
+                            <p>
+
+                                Preencha o formulário abaixo e
+                                nossa equipe entrará em contato
+                                com você.
+
+                            </p>
+
+
+                            <form
+                                id="contactForm"
+                            >
+
+
+                                <!-- NOME + EMAIL -->
+
+                                <div class="row g-3">
+
+
+                                    <div class="col-md-6">
+
+                                        <label
+                                            for="nome"
+                                            class="form-label"
+                                        >
+                                            Nome completo
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            id="nome"
+                                            placeholder="Digite seu nome"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="col-md-6">
+
+                                        <label
+                                            for="email"
+                                            class="form-label"
+                                        >
+                                            E-mail
+                                        </label>
+
+                                        <input
+                                            type="email"
+                                            class="form-control"
+                                            id="email"
+                                            placeholder="seuemail@email.com"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <!-- TELEFONE -->
+
+                                    <div class="col-md-6">
+
+                                        <label
+                                            for="telefone"
+                                            class="form-label"
+                                        >
+                                            Telefone
+                                        </label>
+
+                                        <input
+                                            type="tel"
+                                            class="form-control"
+                                            id="telefone"
+                                            placeholder="(00) 00000-0000"
+                                        >
+
+                                    </div>
+
+
+                                    <!-- ASSUNTO -->
+
+                                    <div class="col-md-6">
+
+                                        <label
+                                            for="assunto"
+                                            class="form-label"
+                                        >
+                                            Assunto
+                                        </label>
+
+                                        <select
+                                            class="form-select"
+                                            id="assunto"
+                                            required
+                                        >
+
+                                            <option
+                                                value=""
+                                                selected
+                                                disabled
+                                            >
+                                                Selecione
+                                            </option>
+
+                                            <option value="produto">
+                                                Dúvida sobre produto
+                                            </option>
+
+                                            <option value="pedido">
+                                                Meu pedido
+                                            </option>
+
+                                            <option value="troca">
+                                                Troca ou devolução
+                                            </option>
+
+                                            <option value="pagamento">
+                                                Pagamento
+                                            </option>
+
+                                            <option value="outro">
+                                                Outro assunto
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <!-- MENSAGEM -->
+
+                                    <div class="col-12">
+
+                                        <label
+                                            for="mensagem"
+                                            class="form-label"
+                                        >
+                                            Mensagem
+                                        </label>
+
+                                        <textarea
+                                            class="form-control"
+                                            id="mensagem"
+                                            placeholder="Digite sua mensagem..."
+                                            required
+                                        ></textarea>
+
+                                    </div>
+
+
+                                    <!-- CHECKBOX -->
+
+                                    <div class="col-12">
+
+                                        <div class="form-check">
+
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                id="politica"
+                                                required
+                                            >
+
+                                            <label
+                                                class="form-check-label"
+                                                for="politica"
+                                            >
+
+                                                Concordo com o envio
+                                                dos meus dados para
+                                                fins de atendimento.
+
+                                            </label>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- BOTÃO -->
+
+                                    <div class="col-12">
+
+                                        <button
+                                            type="submit"
+                                            class="submit-button"
+                                        >
+
+                                            <i class="bi bi-send-fill"></i>
+
+                                            Enviar mensagem
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LADO DIREITO -->
+
+                    <div class="col-lg-5">
+
+                        <div class="contact-side">
+
+
+                            <!-- HORÁRIOS -->
+
+                            <div class="side-box reveal">
+
+                                <h3>
+                                    Horário de atendimento
+                                </h3>
+
+                                <p>
+
+                                    Nossa equipe está disponível
+                                    para atender suas dúvidas e
+                                    solicitações.
+
+                                </p>
+
+
+                                <div class="opening-hours">
+
+
+                                    <div class="opening-row">
+
+                                        <span>
+                                            Segunda-feira
+                                        </span>
+
+                                        <span>
+                                            09h — 18h
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="opening-row">
+
+                                        <span>
+                                            Terça-feira
+                                        </span>
+
+                                        <span>
+                                            09h — 18h
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="opening-row">
+
+                                        <span>
+                                            Quarta-feira
+                                        </span>
+
+                                        <span>
+                                            09h — 18h
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="opening-row">
+
+                                        <span>
+                                            Quinta-feira
+                                        </span>
+
+                                        <span>
+                                            09h — 18h
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="opening-row">
+
+                                        <span>
+                                            Sexta-feira
+                                        </span>
+
+                                        <span>
+                                            09h — 18h
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="opening-row">
+
+                                        <span>
+                                            Sábado
+                                        </span>
+
+                                        <span>
+                                            09h — 13h
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="opening-row">
+
+                                        <span>
+                                            Domingo
+                                        </span>
+
+                                        <span>
+                                            Fechado
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- WHATSAPP -->
+
+                            <div class="whatsapp-box reveal">
+
+                                <div class="whatsapp-icon">
+
+                                    <i class="bi bi-whatsapp"></i>
+
+                                </div>
+
+                                <h3>
+                                    Precisa de uma resposta rápida?
+                                </h3>
+
+                                <p>
+
+                                    Fale diretamente com nossa equipe
+                                    pelo WhatsApp e tire suas dúvidas
+                                    de maneira rápida e prática.
+
+                                </p>
+
+                                <a
+                                    href="https://wa.me/5500000000000"
+                                    target="_blank"
+                                    class="whatsapp-button"
+                                >
+
+                                    <i class="bi bi-whatsapp"></i>
+
+                                    Chamar no WhatsApp
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MAPA
+        ================================================== -->
+
+        <section class="map-section">
+
+            <div class="container">
+
+                <div class="map-box reveal">
+
+                    <!-- 
+                        Troque o src pelo mapa/endereço
+                        real da academia.
+                    -->
+
+                    <iframe
+                        src="https://www.google.com/maps?q=Rio%20de%20Janeiro%2C%20RJ&output=embed"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                    >
+                    </iframe>
+
+
+                    <div class="map-label">
+
+                        <strong>
+
+                            <i class="bi bi-geo-alt-fill"></i>
+
+                            Academia Fit Store
+
+                        </strong>
+
+                        <span>
+
+                            Av. Principal, 1000 —
+                            Centro, Sua Cidade / UF
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FAQ
+        ================================================== -->
+
+        <section class="faq-section">
+
+            <div class="container">
+
+
+                <div class="faq-heading reveal">
+
+                    <span class="section-tag">
+                        Perguntas frequentes
+                    </span>
+
+                    <h2>
+                        Ficou com alguma dúvida?
+                    </h2>
+
+                    <p>
+
+                        Confira algumas das perguntas que
+                        recebemos com mais frequência.
+
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="accordion"
+                    id="faqAccordion"
+                >
+
+
+                    <!-- FAQ 1 -->
+
+                    <div class="accordion-item reveal">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq1"
+                            >
+
+                                Como posso entrar em contato?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq1"
+                            class="accordion-collapse collapse show"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                Você pode entrar em contato
+                                através do formulário desta página,
+                                por e-mail, telefone ou diretamente
+                                pelo nosso WhatsApp.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAQ 2 -->
+
+                    <div class="accordion-item reveal">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq2"
+                            >
+
+                                Posso tirar dúvidas sobre produtos?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq2"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                Sim. Nossa equipe pode auxiliar
+                                com informações sobre produtos,
+                                características, disponibilidade
+                                e pedidos.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAQ 3 -->
+
+                    <div class="accordion-item reveal">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq3"
+                            >
+
+                                Como acompanho meu pedido?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq3"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                Entre em contato com nossa equipe
+                                informando seus dados e o número
+                                do pedido para receber informações
+                                sobre o andamento da entrega.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAQ 4 -->
+
+                    <div class="accordion-item reveal">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq4"
+                            >
+
+                                Vocês realizam trocas e devoluções?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq4"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                Sim. Para informações sobre
+                                procedimentos de troca ou devolução,
+                                entre em contato com nossa equipe
+                                de atendimento.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAQ 5 -->
+
+                    <div class="accordion-item reveal">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq5"
+                            >
+
+                                Quanto tempo demora para receber uma resposta?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq5"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                Nossa equipe busca responder às
+                                mensagens o mais rápido possível
+                                dentro do horário de atendimento.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CTA
+        ================================================== -->
+
+        <section class="contact-cta">
+
+            <div class="container">
+
+                <div class="cta-box reveal">
+
+                    <div class="cta-content">
+
+                        <span class="section-tag">
+                            Academia Fit Store
+                        </span>
+
+                        <h2>
+
+                            Seu próximo treino
+                            começa <span>aqui.</span>
+
+                        </h2>
+
+                        <p>
+
+                            Ainda não conhece nossos produtos?
+                            Explore nossa loja e encontre tudo
+                            para acompanhar sua rotina de exercícios.
+
+                        </p>
+
+                        <a
+                            href="produtos.html"
+                            class="cta-button"
+                        >
+
+                            Explorar produtos
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-main">
+
+            <div class="container">
+
+                <div class="row g-5">
+
+
+                    <!-- SOBRE -->
+
+                    <div class="col-lg-4">
+
+                        <div class="footer-logo">
+
+                            <i class="bi bi-lightning-charge-fill"></i>
+
+                            <strong>
+                                Academia Fit Store
+                            </strong>
+
+                        </div>
+
+                        <p class="footer-description">
+
+                            Seu treino começa aqui. Encontre
+                            materiais e acessórios para deixar
+                            sua rotina de exercícios ainda melhor.
+
+                        </p>
+
+                        <div class="socials">
+
+                            <a href="#">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+
+                            <a href="#">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+
+                            <a href="#">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NAVEGAÇÃO -->
+
+                    <div class="col-lg-2 col-md-4">
+
+                        <h3 class="footer-title">
+                            Navegação
+                        </h3>
+
+                        <ul class="footer-links">
+
+                            <li>
+                                <a href="index.html">
+                                    Home
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="produtos.html">
+                                    Produtos
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="categorias.html">
+                                    Categorias
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="sobre.html">
+                                    Sobre
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="contato.html">
+                                    Contato
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- CATEGORIAS -->
+
+                    <div class="col-lg-3 col-md-4">
+
+                        <h3 class="footer-title">
+                            Categorias
+                        </h3>
+
+                        <ul class="footer-links">
+
+                            <li>
+                                <a href="produtos.html?categoria=pesos">
+                                    Pesos
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="produtos.html?categoria=acessorios">
+                                    Acessórios
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="produtos.html?categoria=cardio">
+                                    Cardio
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="produtos.html?categoria=funcional">
+                                    Funcional
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- CONTATO -->
+
+                    <div class="col-lg-3 col-md-4">
+
+                        <h3 class="footer-title">
+                            Atendimento
+                        </h3>
+
+                        <div class="footer-contact">
+
+                            <i class="bi bi-envelope"></i>
+
+                            <span>
+                                contato@academiafitstore.com
+                            </span>
+
+                        </div>
+
+                        <div class="footer-contact">
+
+                            <i class="bi bi-whatsapp"></i>
+
+                            <span>
+                                (00) 00000-0000
+                            </span>
+
+                        </div>
+
+                        <div class="footer-contact">
+
+                            <i class="bi bi-clock"></i>
+
+                            <span>
+                                Segunda a sexta, 9h às 18h
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <div class="footer-bottom-content">
+
+                    <span>
+                        © 2026 Academia Fit Store.
+                        Todos os direitos reservados.
+                    </span>
+
+                    <span>
+                        Seu treino começa aqui!
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        /* =====================================================
+           CARRINHO
+        ====================================================== */
+
+        let carrinho =
+            JSON.parse(
+                localStorage.getItem(
+                    "academiaFitCarrinho"
+                )
+            ) || [];
+
+
+        const cartCount =
+            document.getElementById(
+                "cartCount"
+            );
+
+
+        function atualizarCarrinho() {
+
+            const quantidade =
+                carrinho.reduce(
+                    (total, produto) =>
+                        total +
+                        (produto.quantidade || 1),
+                    0
+                );
+
+
+            cartCount.textContent =
+                quantidade;
+
+
+            if (quantidade > 0) {
+
+                cartCount.style.display =
+                    "flex";
+
+            } else {
+
+                cartCount.style.display =
+                    "none";
+
+            }
+
+        }
+
+
+        atualizarCarrinho();
+
+
+        /* =====================================================
+           SACOLA
+        ====================================================== */
+
+        document
+            .getElementById("cartButton")
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "carrinho.html";
+
+                }
+            );
+
+
+        /* =====================================================
+           MENU MOBILE
+        ====================================================== */
+
+        const mobileButton =
+            document.getElementById(
+                "mobileMenuButton"
+            );
+
+        const mobileMenu =
+            document.getElementById(
+                "mobileMenu"
+            );
+
+
+        mobileButton.addEventListener(
+            "click",
+            function () {
+
+                mobileMenu.classList.toggle(
+                    "active"
+                );
+
+
+                const icon =
+                    this.querySelector("i");
+
+
+                if (
+                    mobileMenu.classList.contains(
+                        "active"
+                    )
+                ) {
+
+                    icon.className =
+                        "bi bi-x-lg";
+
+                } else {
+
+                    icon.className =
+                        "bi bi-list";
+
+                }
+
+            }
+        );
+
+
+        mobileMenu
+            .querySelectorAll("a")
+            .forEach(
+                link => {
+
+                    link.addEventListener(
+                        "click",
+                        function () {
+
+                            mobileMenu.classList.remove(
+                                "active"
+                            );
+
+                            mobileButton
+                                .querySelector("i")
+                                .className =
+                                "bi bi-list";
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           MÁSCARA DE TELEFONE
+        ====================================================== */
+
+        const telefone =
+            document.getElementById(
+                "telefone"
+            );
+
+
+        telefone.addEventListener(
+            "input",
+            function () {
+
+                let valor =
+                    this.value.replace(
+                        /\D/g,
+                        ""
+                    );
+
+
+                if (valor.length > 11) {
+
+                    valor =
+                        valor.substring(
+                            0,
+                            11
+                        );
+
+                }
+
+
+                if (valor.length <= 10) {
+
+                    valor =
+                        valor.replace(
+                            /^(\d{2})(\d)/,
+                            "($1) $2"
+                        );
+
+                    valor =
+                        valor.replace(
+                            /(\d{4})(\d)/,
+                            "$1-$2"
+                        );
+
+                } else {
+
+                    valor =
+                        valor.replace(
+                            /^(\d{2})(\d)/,
+                            "($1) $2"
+                        );
+
+                    valor =
+                        valor.replace(
+                            /(\d{5})(\d)/,
+                            "$1-$2"
+                        );
+
+                }
+
+
+                this.value = valor;
+
+            }
+        );
+
+
+        /* =====================================================
+           FORMULÁRIO
+        ====================================================== */
+
+        const contactForm =
+            document.getElementById(
+                "contactForm"
+            );
+
+
+        contactForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const nome =
+                    document.getElementById(
+                        "nome"
+                    ).value.trim();
+
+
+                const email =
+                    document.getElementById(
+                        "email"
+                    ).value.trim();
+
+
+                const assunto =
+                    document.getElementById(
+                        "assunto"
+                    ).value;
+
+
+                const mensagem =
+                    document.getElementById(
+                        "mensagem"
+                    ).value.trim();
+
+
+                if (
+                    !nome ||
+                    !email ||
+                    !assunto ||
+                    !mensagem
+                ) {
+
+                    alert(
+                        "Preencha todos os campos obrigatórios."
+                    );
+
+                    return;
+
+                }
+
+
+                /*
+                    Aqui o formulário funciona no front-end.
+                    Para envio real, posteriormente podemos
+                    conectar a um backend/API.
+                */
+
+
+                alert(
+                    "Mensagem enviada com sucesso! Nossa equipe entrará em contato em breve."
+                );
+
+
+                contactForm.reset();
+
+            }
+        );
+
+
+        /* =====================================================
+           REVEAL
+        ====================================================== */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".reveal"
+            );
+
+
+        const revealObserver =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(
+                        entry => {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.classList.add(
+                                    "visible"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: .12
+                }
+            );
+
+
+        revealElements.forEach(
+            element => {
+
+                revealObserver.observe(
+                    element
+                );
+
+            }
+        );
+
+    </script>
+
+
+    <!-- =====================================================
+         BOOTSTRAP JS
+    ====================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+
+</body>
+
+</html>
